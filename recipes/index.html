@@ -31,6 +31,9 @@
 
     <!-- Css link -->
     <link rel="stylesheet" href="recipes.css">
+
+    <!-- JS Link -->
+     <script src="recipes.js" defer></script>
                     
 </head>
 <body>
@@ -44,21 +47,26 @@
     </div>
     <div id="recipe-card">
         <img src="images/apple-crisp-img.jpg" alt="Apple Crisp" id="apple-img">
-        <div id="tag">
-            <p>DESSERT</p>
+        <div id="card-content">
+            <div id="tag">
+                <p>DESSERT</p>
+            </div>
+            <div id="text-content">
+                <h1>Apple Crisp</h1>
+                <span
+                class="rating"
+                role="img"
+                aria-label="Rating: 4 out of 5 stars"
+                >
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star">⭐</span>
+                    <span aria-hidden="true" class="icon-star-empty">☆</span>
+                </span>
+                <p id="description">This apple crisp recipe is a simple yet delicious fall dessert that's great served warm with vanilla ice cream.</p>
+            </div>
         </div>
-        <h1>Apple Crisp</h1>
-        <span
-        class="rating"
-        role="img"
-        aria-label="Rating: 4 out of 5 stars"
-        >
-            <span aria-hidden="true" class="icon-star">⭐</span>
-            <span aria-hidden="true" class="icon-star">⭐</span>
-            <span aria-hidden="true" class="icon-star">⭐</span>
-            <span aria-hidden="true" class="icon-star">⭐</span>
-            <span aria-hidden="true" class="icon-star-empty">☆</span>
-        </span>
     </div>
 </body>
 <footer>
