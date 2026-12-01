@@ -40,6 +40,7 @@ body {
 }
 img {
   display: block;
+  width: 600px;
   margin: 0 auto;
 }
 h1,
