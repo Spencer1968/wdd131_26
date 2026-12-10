@@ -1,3 +1,6 @@
+const enrollStudentBtn = document.querySelector("#enrollStudent");
+const dropStudentBtn = document.querySelector("#dropStudent");
+
 const aCourse = {
     code: 'CSE121b',
     name: 'Javascript Language',
@@ -19,15 +22,17 @@ const aCourse = {
     ],
     enrollStudent: function(num) {
         // Get the section that has sectionNum == num
-        const theSection = this.sections.find(section => section.sectionNum === num);
+        const theSection = this.sections.find(section => section.sectionNum === Number(num));
         // increment enrolled
         theSection.enrolled++;
+        setSections(this.sections);
     },
     dropStudent: function(num) {
         // Get the section that has sectionNum == num
-        const theSection = this.sections.find(section => section.sectionNum === num);
+        const theSection = this.sections.find(section => section.sectionNum === Number(num));
         // increment enrolled
         theSection.enrolled--;
+        setSections(this.sections);
     }
 };
 
@@ -52,9 +57,17 @@ const anotherCourse = {
     ],
     enrollStudent: function(num) {
         // Get the section that has sectionNum == num
-        const theSection = this.sections.find(section => section.sectionNum === num);
+        const theSection = this.sections.find(section => section.sectionNum === Number(num));
         // increment enrolled
-        console.log(theSection);
+        theSection.enrolled++;
+        setSections(this.sections);
+    },
+    dropStudent: function(num) {
+        // Get the section that has sectionNum == num
+        const theSection = this.sections.find(section => section.sectionNum === Number(num));
+        // decrement enrolled
+        theSection.enrolled--;
+        setSections(this.sections);
     }
 };
 
@@ -81,6 +94,15 @@ function setSections(sections){
     const html = sections.map(sectionTemplate);
     sectionsEl.innerHTML = html.join('');
 }
+
+enrollStudentBtn.addEventListener('click', () => {
+    const sectionNum = document.querySelector("#sectionNumber").value;
+    aCourse.enrollStudent(sectionNum);
+});
+dropStudentBtn.addEventListener('click', () => {
+    const sectionNum = document.querySelector("#sectionNumber").value;
+    aCourse.dropStudent(sectionNum);
+});
 
 setHeader(aCourse);
 setSections(aCourse.sections);
