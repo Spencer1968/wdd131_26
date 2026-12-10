@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/index.css') }}">
+    <script src="{{ url_for('static', filename='healthTracker.js') }}" defer></script>
+    <title>FitnessQuest | Health Tracker</title>
+</head>
+<body>
+    <header>
+        <h1>FitnessQuest</h1>
+        <p>Logged in as <strong>{{ username }}</strong></p>
+        <nav>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="character-card">
+            <h2>Your Character</h2>
+            <img id="char-image" src="{{ url_for('static', filename='images/' + char_image) }}" alt="{{ character.stage}} character">
+            <p>Stage: <span id="char-stage">{{ character.stage }}</span></p>
+            <p>Level: <span id="char-level">{{ character.level }}</span></p>
+            <p>Mood: <span id="char-mood">{{ character.mood }}</span></p>
+        </section>
+        <section id="daily-summary">
+            <h2>Today's Summary</h2>
+            <p>Food: <span id="total-food">{{ character.totals.food }}</span></p>
+            <p>Water: <span id="total-water">{{ character.totals.water }}</span></p>
+            <p>Exercise: <span id="total-exercise">{{ character.totals.exercise }}</span></p>
+            <p>Sleep: <span id="total-sleep">{{ character.totals.sleep }}</span></p>
+        </section>
+        <section id="log-health-section">
+            <h2>Log Health Entry</h2>
+            <form id="log-health-form" action="{{ url_for('log_health') }}" method="POST">
+                <div>
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="food">Food</option>
+                        <option value="water">Water</option>
+                        <option value="exercise">Exercise</option>
+                        <option value="sleep">Sleep</option>
+                    </select>
+                </div>
+                <div>
+                    <label id="amount-label" for="calories">Calories</label>
+                    <input type="number" id="calories" name="calories" step="any" min="0.1" required>
+                </div>
+                <div>
+                    <label for="notes">Notes (Optional)</label>
+                    <textarea id="notes" name="notes"></textarea>
+                </div>
+                <button type="submit">Log Entry</button>
+            </form>
+        </section>
+
+        <section id="recent-logs-section">
+            <h2>Recent Entries</h2>
+
+            <div class="category-log-group">
+                <h3>Food</h3>
+                <table class="category-logs-table">
+                    <thead>
+                        <tr>
+                            <th>Calories</th>
+                            <th>Notes</th>
+                            <th>Logged At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="food-logs-body" class="logs-tbody">
+                        {% set food_logs = recent_logs | selectattr("category", "equalto", "food") | list %}
+                        {% for log in food_logs %}
+                        <tr data-entry-id="{{ log.id }}">
+                            <td>{{ log.calories }}</td>
+                            <td>{{ log.notes or "" }}</td>
+                            <td>{{ log.logged_at }}</td>
+                            <td><button type="button" class="delete-log-btn" data-entry-id="{{ log.id }}">Delete</button></td>
+                        </tr>
+                        {% else %}
+                        <tr class="empty-row"><td colspan="4">No food entries logged yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="category-log-group">
+                <h3>Water</h3>
+                <table class="category-logs-table">
+                    <thead>
+                        <tr>
+                            <th>Ounces</th>
+                            <th>Notes</th>
+                            <th>Logged At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="water-logs-body" class="logs-tbody">
+                        {% set water_logs = recent_logs | selectattr("category", "equalto", "water") | list %}
+                        {% for log in water_logs %}
+                        <tr data-entry-id="{{ log.id }}">
+                            <td>{{ log.calories }}</td>
+                            <td>{{ log.notes or "" }}</td>
+                            <td>{{ log.logged_at }}</td>
+                            <td><button type="button" class="delete-log-btn" data-entry-id="{{ log.id }}">Delete</button></td>
+                        </tr>
+                        {% else %}
+                        <tr class="empty-row"><td colspan="4">No water entries logged yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="category-log-group">
+                <h3>Exercise</h3>
+                <table class="category-logs-table">
+                    <thead>
+                        <tr>
+                            <th>Minutes</th>
+                            <th>Notes</th>
+                            <th>Logged At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="exercise-logs-body" class="logs-tbody">
+                        {% set exercise_logs = recent_logs | selectattr("category", "equalto", "exercise") | list %}
+                        {% for log in exercise_logs %}
+                        <tr data-entry-id="{{ log.id }}">
+                            <td>{{ log.calories }}</td>
+                            <td>{{ log.notes or "" }}</td>
+                            <td>{{ log.logged_at }}</td>
+                            <td><button type="button" class="delete-log-btn" data-entry-id="{{ log.id }}">Delete</button></td>
+                        </tr>
+                        {% else %}
+                        <tr class="empty-row"><td colspan="4">No exercise entries logged yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="category-log-group">
+                <h3>Sleep</h3>
+                <table class="category-logs-table">
+                    <thead>
+                        <tr>
+                            <th>Hours</th>
+                            <th>Notes</th>
+                            <th>Logged At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sleep-logs-body" class="logs-tbody">
+                        {% set sleep_logs = recent_logs | selectattr("category", "equalto", "sleep") | list %}
+                        {% for log in sleep_logs %}
+                        <tr data-entry-id="{{ log.id }}">
+                            <td>{{ log.calories }}</td>
+                            <td>{{ log.notes or "" }}</td>
+                            <td>{{ log.logged_at }}</td>
+                            <td><button type="button" class="delete-log-btn" data-entry-id="{{ log.id }}">Delete</button></td>
+                        </tr>
+                        {% else %}
+                        <tr class="empty-row"><td colspan="4">No sleep entries logged yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
