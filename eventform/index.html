@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Form</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css" />
+    <script src="eventForm.js" defer></script>
+</head>
+
+<body>
+    <main class="wrapper">
+        <h1>Event Form</h1>
+
+        <form id="eventForm">
+            <div class="field">
+                <label for="firstName">First Name</label>
+                <input id="firstName" name="firstName" type="text" required />
+            </div>
+
+            <div class="field">
+                <label for="lastName">Last Name</label>
+                <input id="lastName" name="lastName" type="text" required />
+            </div>
+
+            <div class="field full">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required />
+            </div>
+
+            <div class="field">
+                <label for="userType">Type</label>
+                <select id="userType" name="userType" aria-controls="notesContainer" required>
+                    <option value="">Choose one</option>
+                    <option value="student">Student</option>
+                    <option value="guest">Guest</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="eventDate">Event Date</label>
+                <input id="eventDate" name="eventDate" type="date" required />
+            </div>
+
+            <div id="iNumberContainer" class="field full" hidden>
+                <label for="studentId">Student I#</label>
+                <input id="studentId" name="studentId" type="text" maxLength="9" placeholder="9-digit I-number" />
+            </div>
+            <div id="accessCodeContainer" class="field full" hidden>
+                <label for="accessCode">Access Code</label>
+                <input id="accessCode" name="accessCode" type="text" placeholder="Enter event code"/>
+            </div>
+
+            <button class="full" type="submit">Submit Preferences</button>
+        </form>
+
+        <section id="output" aria-live="polite"></section>
+    </main>
+</body>
+
+</html>
