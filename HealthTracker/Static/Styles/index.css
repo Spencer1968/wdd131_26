@@ -1,22 +1,17 @@
-img {
-    width: 300px;
-    height: auto;
-}
-
 :root {
-    --bg: #f4f7f2;
-    --surface: #ffffff;
-    --surface-alt: #f9fbf8;
-    --text: #1c2820;
-    --muted: #5c6d62;
-    --border: #dce4d9;
-    --accent: #2f6f4e;
-    --accent-hover: #24573d;
-    --accent-soft: #e6f1eb;
-    --danger: #b83227;
-    --danger-hover: #96251c;
+    --gold-bright: #E7C24F;
+    --amber-primary: #C28A14;
+    --coral-accent: #CA684A;
+    --rust-danger: #A43312;
+
+    --bg: #121a21;
+    --surface: #1b2630;
+    --surface-alt: #22303c;
+    --text: #f4f1ea;
+    --muted: #b7c2ca;
+    --border: #324454;
     --radius: 12px;
-    --shadow: 0 4px 16px rgba(28, 40, 32, 0.06);
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
 }
 
 *,
@@ -36,8 +31,8 @@ body {
 /* Header & Navigation */
 header {
     background-color: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 1.5rem;
+    border-bottom: 2px solid var(--amber-primary);
+    padding: 0.9rem 1.5rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -45,16 +40,36 @@ header {
     gap: 0.75rem 1.5rem;
 }
 
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+#site-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1.5px solid var(--gold-bright);
+    flex-shrink: 0;
+}
+
 header h1 {
     margin: 0;
-    font-size: 1.5rem;
-    color: var(--accent);
+    font-size: 1.45rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.02em;
 }
 
 header p {
     margin: 0;
     color: var(--muted);
     font-size: 0.95rem;
+}
+
+header p strong {
+    color: var(--gold-bright);
 }
 
 nav {
@@ -69,12 +84,14 @@ nav a {
     font-size: 0.92rem;
     padding: 0.45rem 0.85rem;
     border-radius: 8px;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 nav a:hover {
-    background-color: var(--accent-soft);
-    color: var(--accent);
+    background-color: rgba(231, 194, 79, 0.14);
+    border-color: var(--amber-primary);
+    color: var(--gold-bright);
 }
 
 /* Main Container & Cards */
@@ -97,6 +114,7 @@ section {
 section h2 {
     margin: 0 0 1rem;
     font-size: 1.2rem;
+    color: var(--gold-bright);
     border-bottom: 1px solid var(--border);
     padding-bottom: 0.5rem;
 }
@@ -118,10 +136,10 @@ section h2 {
     width: 96px;
     height: 96px;
     object-fit: contain;
-    background-color: var(--accent-soft);
+    background-color: var(--surface-alt);
     border-radius: 50%;
     padding: 0.6rem;
-    border: 2px solid var(--border);
+    border: 2px solid var(--amber-primary);
 }
 
 #character-card p,
@@ -143,6 +161,7 @@ section h2 {
 #daily-summary p {
     background-color: var(--surface-alt);
     border: 1px solid var(--border);
+    border-left: 4px solid var(--coral-accent);
     border-radius: 8px;
     padding: 0.75rem 1rem;
     font-weight: 500;
@@ -163,6 +182,7 @@ section h2 {
 label {
     font-weight: 600;
     font-size: 0.92rem;
+    color: var(--text);
 }
 
 select,
@@ -174,15 +194,15 @@ textarea {
     border-radius: 8px;
     font: inherit;
     color: var(--text);
-    background-color: var(--surface);
+    background-color: var(--surface-alt);
 }
 
 select:focus,
 input[type="number"]:focus,
 textarea:focus {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--gold-bright);
     outline-offset: 1px;
-    border-color: var(--accent);
+    border-color: var(--amber-primary);
 }
 
 textarea {
@@ -192,19 +212,23 @@ textarea {
 
 button[type="submit"] {
     justify-self: start;
-    background-color: var(--accent);
-    color: #ffffff;
+    background-color: var(--amber-primary);
+    color: #121a21;
     border: none;
     border-radius: 8px;
-    padding: 0.65rem 1.25rem;
+    padding: 0.65rem 1.3rem;
     font: inherit;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 button[type="submit"]:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--gold-bright);
+}
+
+button[type="submit"]:active {
+    transform: translateY(1px);
 }
 
 /* Logs Page Category Groups & Tables */
@@ -215,7 +239,7 @@ button[type="submit"]:hover {
 .category-log-group h3 {
     margin: 0 0 0.6rem;
     font-size: 1.05rem;
-    color: var(--accent);
+    color: var(--coral-accent);
 }
 
 .category-logs-table {
@@ -234,11 +258,11 @@ button[type="submit"]:hover {
 .category-logs-table th {
     background-color: var(--surface-alt);
     font-weight: 600;
-    color: var(--muted);
+    color: var(--gold-bright);
 }
 
 .category-logs-table tbody tr:hover {
-    background-color: var(--surface-alt);
+    background-color: rgba(202, 104, 74, 0.08);
 }
 
 .empty-row td {
@@ -249,19 +273,112 @@ button[type="submit"]:hover {
 
 .delete-log-btn {
     background-color: transparent;
-    color: var(--danger);
-    border: 1px solid var(--danger);
+    color: var(--coral-accent);
+    border: 1px solid var(--rust-danger);
     border-radius: 6px;
     padding: 0.3rem 0.65rem;
     font: inherit;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .delete-log-btn:hover {
-    background-color: var(--danger);
+    background-color: var(--rust-danger);
+    border-color: var(--rust-danger);
+    color: #ffffff;
+}
+
+/* Profile Avatar & Dropdown Menu */
+.profile-menu {
+    position: relative;
+}
+
+#profile-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--surface-alt);
+    color: var(--text);
+    border: 1.5px solid var(--amber-primary);
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem 0.3rem 0.35rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+#profile-menu-btn:hover {
+    border-color: var(--gold-bright);
+    background-color: rgba(231, 194, 79, 0.12);
+}
+
+#nav-char-image {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: contain;
+    background-color: var(--bg);
+    border: 1px solid var(--gold-bright);
+    padding: 2px;
+}
+
+.profile-username {
+    color: var(--gold-bright);
+    font-size: 0.95rem;
+}
+
+.profile-caret {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.profile-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 170px;
+    background-color: var(--surface);
+    border: 1px solid var(--amber-primary);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: 100;
+}
+
+.profile-dropdown[hidden] {
+    display: none;
+}
+
+.profile-dropdown a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 7px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.profile-dropdown a:hover {
+    background-color: rgba(231, 194, 79, 0.14);
+    color: var(--gold-bright);
+}
+
+.profile-dropdown a.logout-link {
+    border-top: 1px solid var(--border);
+    margin-top: 0.2rem;
+    padding-top: 0.55rem;
+    color: var(--coral-accent);
+}
+
+.profile-dropdown a.logout-link:hover {
+    background-color: rgba(164, 51, 18, 0.22);
     color: #ffffff;
 }
 

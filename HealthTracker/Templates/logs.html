@@ -9,13 +9,24 @@
 </head>
 <body>
     <header>
-        <h1>FitnessQuest</h1>
-        <p>Logged in as <strong>{{ username }}</strong></p>
-        <nav>
-            <a href="{{ url_for('home') }}">Tracker</a>
-            <a href="{{ url_for('logs_page') }}">Logs</a>
-            <a href="{{ url_for('logout') }}">Logout</a>
-        </nav>
+        <div class="brand-header">
+            <img id="site-logo" src="{{ url_for('static', filename='images/FitnessTrackerLogo.jpeg') }}" alt="FitnessQuest logo">
+            <h1>FitnessQuest</h1>
+        </div>
+
+        <div class="profile-menu">
+            <button type="button" id="profile-menu-btn" aria-expanded="false" aria-haspopup="true">
+                <img id="nav-char-image" src="{{ url_for('static', filename='images/' + char_image) }}" alt="{{ character.stage }} avatar">
+                <span class="profile-username">{{ username }}</span>
+                <span class="profile-caret" aria-hidden="true">▾</span>
+            </button>
+
+            <nav id="profile-dropdown" class="profile-dropdown" hidden>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('logs_page') }}">Logs</a>
+                <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+            </nav>
+        </div>
     </header>
 
     <main>

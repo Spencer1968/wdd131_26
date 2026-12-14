@@ -9,13 +9,24 @@
 </head>
 <body>
     <header>
-        <h1>FitnessQuest</h1>
-        <p>Logged in as <strong>{{ username }}</strong></p>
-        <nav>
-            <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('logs_page') }}">Logs</a>
-            <a href="{{ url_for('logout') }}">Logout</a>
-        </nav>
+        <div class="brand-header">
+            <img id="site-logo" src="{{ url_for('static', filename='images/FitnessTrackerLogo.jpeg') }}" alt="FitnessQuest logo">
+            <h1>FitnessQuest</h1>
+        </div>
+
+        <div class="profile-menu">
+            <button type="button" id="profile-menu-btn" aria-expanded="false" aria-haspopup="true">
+                <img id="nav-char-image" src="{{ url_for('static', filename='images/' + char_image) }}" alt="{{ character.stage }} avatar">
+                <span class="profile-username">{{ username }}</span>
+                <span class="profile-caret" aria-hidden="true">▾</span>
+            </button>
+
+            <nav id="profile-dropdown" class="profile-dropdown" hidden>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('logs_page') }}">Logs</a>
+                <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+            </nav>
+        </div>
     </header>
 
     <main>
@@ -25,13 +36,6 @@
             <p>Stage: <span id="char-stage">{{ character.stage }}</span></p>
             <p>Level: <span id="char-level">{{ character.level }}</span></p>
             <p>Mood: <span id="char-mood">{{ character.mood }}</span></p>
-        </section>
-        <section id="daily-summary">
-            <h2>Today's Summary</h2>
-            <p>Food: <span id="total-food">{{ character.totals.food }}</span> calories</p>
-            <p>Water: <span id="total-water">{{ character.totals.water }}</span> ounces</p>
-            <p>Exercise: <span id="total-exercise">{{ character.totals.exercise }}</span> minutes</p>
-            <p>Sleep: <span id="total-sleep">{{ character.totals.sleep }}</span> hours</p>
         </section>
         <section id="log-health-section">
             <h2>Log Health Entry</h2>
@@ -55,6 +59,13 @@
                 </div>
                 <button type="submit">Log Entry</button>
             </form>
+        </section>
+        <section id="daily-summary">
+            <h2>Today's Summary</h2>
+            <p>Food: <span id="total-food">{{ character.totals.food }}</span> calories</p>
+            <p>Water: <span id="total-water">{{ character.totals.water }}</span> ounces</p>
+            <p>Exercise: <span id="total-exercise">{{ character.totals.exercise }}</span> minutes</p>
+            <p>Sleep: <span id="total-sleep">{{ character.totals.sleep }}</span> hours</p>
         </section>
     </main>
 </body>

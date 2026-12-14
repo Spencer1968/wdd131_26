@@ -26,11 +26,15 @@ def logs_page():
         return redirect(url_for("login"))
 
     username = session["username"]
+    character = Database_Logic.get_character_status(username)
+    char_image = "icon-images/" + STAGE_IMAGES.get(character["stage"], "Acorn.png")
     recent_logs = Database_Logic.get_recent_logs(username, limit=50)
 
     return render_template(
         "logs.html",
         username=username,
+        character=character,
+        char_image=char_image,
         recent_logs=recent_logs,
     )
 

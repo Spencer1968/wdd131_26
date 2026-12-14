@@ -3,6 +3,24 @@ const logsBody = document.getElementById("recent-logs-body");
 const categorySelect = document.getElementById("category");
 const amountLabel = document.getElementById("amount-label");
 const amountInput = document.getElementById("calories");
+const profileMenuBtn = document.getElementById("profile-menu-btn");
+const profileDropdown = document.getElementById("profile-dropdown");
+
+if (profileMenuBtn && profileDropdown) {
+    profileMenuBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const isOpen = !profileDropdown.hidden;
+        profileDropdown.hidden = isOpen;
+        profileMenuBtn.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!event.target.closest(".profile-menu")) {
+            profileDropdown.hidden = true;
+            profileMenuBtn.setAttribute("aria-expanded", "false");
+        }
+    });
+}
 
 const CATEGORY_UNITS = {
     food: { label: "Calories", placeholder: "e.g. 500" },
@@ -49,6 +67,12 @@ function updateTrackerUI(character) {
         const exerciseEl = document.getElementById("total-exercise");
         const sleepEl = document.getElementById("total-sleep");
         const imgEl = document.getElementById("char-image");
+        const navImgEl = document.getElementById("nav-char-image");
+        if (navImgEl && character.stage) {
+            const fileName = STAGE_IMAGE_FILES[character.stage] || "Acorn.png";
+            navImgEl.src = `/static/images/icon-images/${fileName}`;
+            navImgEl.alt = `${character.stage} avatar`;
+        }
 
         if (imgEl && character.stage){
             const fileName = STAGE_IMAGE_FILES[character.stage] || "Acorn.png";
