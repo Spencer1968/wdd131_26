@@ -1,5 +1,44 @@
 const form = document.getElementById("log-health-form");
 const logsBody = document.getElementById("recent-logs-body");
+const categorySelect = document.getElementById("category");
+const amountLabel = document.getElementById("amount-label");
+const amountInput = document.getElementById("calories");
+
+const CATEGORY_UNITS = {
+    food: { label: "Calories", placeholder: "e.g. 500" },
+    water: { label: "Ounces", placeholder: "e.g. 32" },
+    exercise: { label: "Minutes", placeholder: "e.g. 60" },
+    sleep: { label: "Hours", placeholder: "e.g. 8" },
+};
+
+const STAGE_IMAGE_FILES = {
+    "Acorn": "Acorn.png",
+    "Sprout": "Sprout.png",
+    "Seedling": "Seedling.png",
+    "Sapling": "Sapling.png",
+    "Young Tree": "YoungTree.png",
+    "Juvenile Oak": "JuvenileOak.png",
+    "Developing Tree": "DevelopingTree.png",
+    "Establishing Oak": "EstablishingOak.png",
+    "Grown Oak": "GrownOak.png",
+};
+
+function updateAmountUnit() {
+    if (!categorySelect || !amountLabel) return;
+
+    const selected = categorySelect.value.toLowerCase();
+    const config = CATEGORY_UNITS[selected] || CATEGORY_UNITS.food;
+
+    amountLabel.textContent = config.label;
+    if (amountInput) {
+        amountInput.placeholder = config.placeholder;
+    }
+}
+
+if (categorySelect) {
+    categorySelect.addEventListener("change", updateAmountUnit);
+    updateAmountUnit(); // Sync on initial page load / form reset
+}
 
 function updateTrackerUI(character) {
     if (!character) return;
@@ -9,6 +48,13 @@ function updateTrackerUI(character) {
         const waterEl = document.getElementById("total-water");
         const exerciseEl = document.getElementById("total-exercise");
         const sleepEl = document.getElementById("total-sleep");
+        const imgEl = document.getElementById("char-image");
+
+        if (imgEl && character.stage){
+            const fileName = STAGE_IMAGE_FILES[character.stage] || "Acorn.png";
+            imgEl.src = `/static/images/icon-images/${fileName}`;
+            imgEl.alt = `${character.stage} character`;
+        }
 
         if (foodEl) foodEl.textContent = character.totals.food ?? 0;
         if (waterEl) waterEl.textContent = character.totals.water ?? 0;
@@ -92,31 +138,48 @@ if (form) {
             updateTrackerUI(data.character);
             renderRecentLogs(data.recent_logs);
             form.reset();
+            updateAmountUnit(); // Reset amount label and placeholder after form reset
         }
     });
 }
 
-if (logsBody) {
-    logsBody.addEventListener("click", async (event) => {
-        const deleteBtn = event.target.closest(".delete-log-btn");
-        if (!deleteBtn) return;
+document.addEventListener("click", async (event) => {
+    const deleteBtn = event.target.closest(".delete-log-btn");
+    if (!deleteBtn) return;
 
-        const entryId = deleteBtn.dataset.entryId;
-        if (!entryId) return;
+    const entryId = deleteBtn.dataset.entryId;
+    if (!entryId) return;
 
-        const response = await fetch(`/delete_health/${entryId}`, {
-            method: "POST",
-            headers: {
-                "X-Requested-With": "XMLHttpRequest"
-            },
-        });
-
-        const data = await response.json();
-        console.log("Delete response:", data);
-
-        if (data.success) {
-            updateTrackerUI(data.character);
-            renderRecentLogs(data.recent_logs);
-        }
+    const response = await fetch(`/delete_health/${entryId}`, {
+        method: "POST",
+        headers: {
+            "X-Requested-With": "XMLHttpRequest",
+        },
     });
-}
+
+    const data = await response.json();
+    console.log("Delete response:", data);
+
+    if (data.success) {
+        updateTrackerUI(data.character);
+
+        const row = deleteBtn.closest("tr");
+        const tbody = row ? row.parentElement : null;
+        if (row) {
+            row.remove();
+        }
+
+        if (tbody && tbody.querySelectorAll("tr").length === 0) {
+            const category = tbody.id.replace("-logs-body", "");
+            const emptyRow = document.createElement("tr");
+            emptyRow.className = "empty-row";
+
+            const emptyCell = document.createElement("td");
+            emptyCell.colSpan = 4;
+            emptyCell.textContent = `No ${category} entries logged yet.`;
+
+            emptyRow.appendChild(emptyCell);
+            tbody.appendChild(emptyRow);
+        }
+    }
+});

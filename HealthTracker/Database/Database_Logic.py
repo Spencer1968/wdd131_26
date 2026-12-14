@@ -35,6 +35,23 @@ def get_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
+def init_goals_table():
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS user_goals (
+            user_id INTEGER PRIMARY KEY,
+            food_goal REAL,
+            water_goal REAL,
+            exercise_goal REAL,
+            sleep_goal REAL,
+            FOREIGN KEY (user_id) REFERENCES users (id)
+        )
+        """
+    )
+    conn.commit()
+    conn.close()
 
 def create_db():
     conn = get_connection()
@@ -82,9 +99,9 @@ def create_db():
         )
     """)
 
+    init_goals_table()
     conn.commit()
     conn.close()
-
 
 def register_user(username, password):
     hashed_password = generate_password_hash(password)
@@ -116,7 +133,6 @@ def register_user(username, password):
     finally:
         conn.close()
 
-
 def verify_user(username, password):
     conn = get_connection()
     cursor = conn.cursor()
@@ -128,7 +144,6 @@ def verify_user(username, password):
         return check_password_hash(row["password"], password)
     return False
 
-
 def get_user_id(username):
     conn = get_connection()
     cursor = conn.cursor()
@@ -136,7 +151,6 @@ def get_user_id(username):
     row = cursor.fetchone()
     conn.close()
     return row["id"] if row else None
-
 
 def log_health_entry(username, category, calories, notes=""):
     valid_categories = {"food", "water", "exercise", "sleep"}
@@ -161,7 +175,6 @@ def log_health_entry(username, category, calories, notes=""):
 
     refresh_character_state(username)
     return True
-
 
 def get_daily_summary(username):
     """Returns today's totals per category for the logged-in user."""
@@ -190,27 +203,23 @@ def get_daily_summary(username):
     conn.close()
     return summary
 
-
-def refresh_character_state(username):
+def refresh_character_state(username, goals=None):
     """Updates level, stage, and mood in user_characters based on today's logs."""
     user_id = get_user_id(username)
     if not user_id:
         return None
 
     totals = get_daily_summary(username)
-    goals_met = sum([
-        totals["food"] > 0,
-        totals["water"] >= 64,      # e.g., 64 oz water
-        totals["exercise"] >= 20,  # e.g., 20 mins exercise
-        totals["sleep"] >= 7,      # e.g., 7 hours sleep
-    ])
+    progression = calculate_points_and_level(totals, goals=goals)
+    level = progression["level"]
+    stage_num = min(max(1, progression["stage_index"] + 1), len(STAGE_PROGRESSION))
+    stage_num = max(1, stage_num)
+    stage = STAGE_PROGRESSION[stage_num]
 
-    level = 1 + goals_met
-    stage = STAGE_PROGRESSION.get(level, "Grown Oak")
-
-    if goals_met >= 3:
+    points = progression["points"]
+    if points >= 10:
         mood = "thriving"
-    elif goals_met >= 1:
+    elif points >= 1:
         mood = "active"
     else:
         mood = "ready"
@@ -229,7 +238,6 @@ def refresh_character_state(username):
     conn.close()
 
     return get_character_status(username)
-
 
 def get_character_status(username):
     user_id = get_user_id(username)
@@ -259,7 +267,6 @@ def get_character_status(username):
         "mood": row["mood"],
         "totals": totals,
     }
-
 
 def get_recent_logs(username, limit=15):
     user_id = get_user_id(username)
@@ -301,6 +308,86 @@ def delete_health_entry(username, entry_id):
         return False
 
     refresh_character_state(username)
+    return True
+
+def calculate_points_and_level(totals, goals=None):
+    goals = goals or {}
+
+    food_pts = int(totals.get("food", 0) // 500)
+    water_pts = int(totals.get("water", 0) // 32) * 2
+    exercise_pts = int(totals.get("exercise", 0) // 60) * 4
+    sleep_pts = int(totals.get("sleep", 0) // 4) * 5
+
+    points = food_pts + water_pts + exercise_pts + sleep_pts
+
+    if goals.get("food") is not None and totals.get("food", 0) > goals["food"]:
+        points -= 1
+    if goals.get("water") is not None and totals.get("water", 0) < goals["water"]:
+        points -= 1
+    if goals.get("exercise") is not None and totals.get("exercise", 0) < goals["exercise"]:
+        points -= 1
+    if goals.get("sleep") is not None and totals.get("sleep", 0) < goals["sleep"]:
+        points -= 1
+
+    points = max(0, points)
+    level = 1 + (points // 50)
+    stage_index = (level - 1) // 4
+
+    return {
+        "points": points,
+        "level": level,
+        "stage_index": stage_index,
+    }
+
+def get_user_goals(username):
+    user_id = get_user_id(username)
+    if not user_id:
+        return {"food": None, "water": None, "exercise": None, "sleep": None}
+
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        SELECT food_goal, water_goal, exercise_goal, sleep_goal
+        FROM user_goals
+        WHERE user_id = ?
+        """,
+        (user_id,),
+    )
+    row = cursor.fetchone()
+    conn.close()
+
+    if not row:
+        return {"food": None, "water": None, "exercise": None, "sleep": None}
+
+    return {
+        "food": row[0],
+        "water": row[1],
+        "exercise": row[2],
+        "sleep": row[3],
+    }
+
+def save_user_goals(username, food=None, water=None, exercise=None, sleep=None):
+    user_id = get_user_id(username)
+    if not user_id:
+        return False
+
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        INSERT INTO user_goals (user_id, food_goal, water_goal, exercise_goal, sleep_goal)
+        VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET
+            food_goal = excluded.food_goal,
+            water_goal = excluded.water_goal,
+            exercise_goal = excluded.exercise_goal,
+            sleep_goal = excluded.sleep_goal
+        """,
+        (user_id, food, water, exercise, sleep),
+    )
+    conn.commit()
+    conn.close()
     return True
 
 if __name__ == "__main__":

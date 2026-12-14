@@ -20,6 +20,19 @@ def index():
         return redirect(url_for("home"))
     return redirect(url_for("login"))
 
+@app.route("/logs")
+def logs_page():
+    if "username" not in session:
+        return redirect(url_for("login"))
+
+    username = session["username"]
+    recent_logs = Database_Logic.get_recent_logs(username, limit=50)
+
+    return render_template(
+        "logs.html",
+        username=username,
+        recent_logs=recent_logs,
+    )
 
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
