@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/index.css') }}">
-    <script src="{{ url_for('static', filename='healthTracker.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('Static', filename='styles/index.css') }}">
+    <script src="{{ url_for('Static', filename='healthTracker.js') }}" defer></script>
     <title>FitnessQuest | Health Tracker</title>
 </head>
 <body>
     <header>
         <div class="brand-header">
-            <img id="site-logo" src="{{ url_for('static', filename='images/FitnessTrackerLogo.jpeg') }}" alt="FitnessQuest logo">
+            <img id="site-logo" src="{{ url_for('Static', filename='images/FitnessTrackerLogo.jpeg') }}" alt="FitnessQuest logo">
             <h1>FitnessQuest</h1>
         </div>
 
         <div class="profile-menu">
             <button type="button" id="profile-menu-btn" aria-expanded="false" aria-haspopup="true">
-                <img id="nav-char-image" src="{{ url_for('static', filename='images/' + char_image) }}" alt="{{ character.stage }} avatar">
+                <img id="nav-char-image" src="{{ url_for('Static', filename='images/' + char_image) }}" alt="{{ character.stage }} avatar">
                 <span class="profile-username">{{ username }}</span>
                 <span class="profile-caret" aria-hidden="true">▾</span>
             </button>
