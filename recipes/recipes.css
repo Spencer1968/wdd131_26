@@ -10,12 +10,16 @@ body {
     align-items: center;
     margin: 0;
     padding: 0 0.75rem;
+    font-family: "Tinos", Georgia, serif;
     overflow-x: hidden;
 }
 
 img {
     max-width: 100%;
     height: auto;
+}
+
+.social img {
     width: 30px;
 }
 
@@ -24,51 +28,48 @@ img {
     max-width: 390px;
 }
 
-footer {
-    margin-top: 20px;
-}
-
 h1 {
-    margin: 0;
+    margin: 0.25rem 0;
     font-family: "Amatic SC", cursive;
+    font-size: 2.4rem;
     color: blue;
 }
 
 #site-header {
-    font-size: 70px;
-    img {
-        width: 60px;
-    }
+    font-size: clamp(2.8rem, 10vw, 4.375rem);
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
     font-family: "Amatic SC", cursive;
     font-weight: bold;
 }
 
-footer {
+#site-header img {
+    width: clamp(44px, 10vw, 60px);
+}
+
+#recipe-list {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
-    margin-top: 20px;
-    margin-bottom: 15px;
+    gap: 1.25rem;
 }
 
 #search-bar {
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    align-items: center;
     border: 2px solid #333;
     border-radius: 4px;
     padding: 8px 12px;
     width: 100%;
-    max-width: 400px;
+    max-width: 425px;
     background-color: #fff;
-    margin-bottom: 20px;
-    margin-top: 20px;
+    margin: 20px 0;
 }
 
 #search-bar input {
@@ -77,6 +78,7 @@ footer {
     flex: 1;
     min-width: 0;
     font-size: 1rem;
+    font-family: inherit;
     background: transparent;
 }
 
@@ -84,6 +86,7 @@ footer {
     width: 22px;
     height: 22px;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 #recipe-card {
@@ -95,73 +98,128 @@ footer {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 18px 12px 12px;
-    #tag {
-        justify-self: center;
-    }
-    #description {
-        display: none;
-    }
-    #text-content {
-        text-align: center;
-    }
+    padding: 18px 14px;
+    gap: 0.75rem;
 }
 
-#tag p{
+#card-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#tag,
+.recipe-tags {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+#tag p,
+.recipe-tags p {
+    margin: 0;
     border: 1px solid black;
-    padding: 5px;
+    padding: 5px 8px;
     background-color: rgb(194, 194, 194);
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+#text-content {
+    width: 100%;
+    text-align: center;
+}
+
+.rating {
+    display: inline-block;
+    font-size: 1.15rem;
+    margin: 0.25rem 0;
+}
+
+#description {
+    display: none;
+    margin: 0.5rem 0 0;
+    line-height: 1.45;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.social {
+    display: flex;
+    gap: 0.75rem;
 }
 
 @media screen and (min-width: 800px) {
     #recipe-card {
         width: 950px;
         max-width: 100%;
-        height: 350px;
-        display: flex;
+        min-height: 360px;
         flex-direction: row;
+        align-items: center;
         justify-content: flex-start;
-        padding: 0;
-        #description {
-            display: block;
-        }
-        #text-content {
-            width: 430px;
-            margin-left: 20px;
-            flex-wrap: wrap;
-            font-size: 1.2em;
-            text-align: left;
-        }
-    }
-    #apple-img {
-        align-self: center;
-        margin-left: 25px;
-        width: 400px;
-    }
-    #search-bar {
-        width: 930px;
-        max-width: 100%;
-    }
-    #card-content {
-        display: flex;
+        padding: 16px 24px;
         gap: 20px;
-        flex-direction: column;
-        justify-content: flex-start;
-        margin-bottom: 100px;
     }
-    #tag {
-        align-self: flex-start;
-        margin-left: 20px;
-        margin-right: 20px;
-        margin-top: 10px;
+
+    #apple-img {
+        width: 400px;
+        max-width: 45%;
+        flex-shrink: 0;
+    }
+
+    #card-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 14px;
+        margin-bottom: 40px;
+    }
+
+    #tag,
+    .recipe-tags {
+        justify-content: flex-start;
+    }
+
+    #text-content {
+        width: 100%;
+        max-width: 450px;
+        font-size: 1.25em;
+        text-align: left;
+    }
+
+    #description {
+        display: block;
+    }
+
+    #search-bar {
+        width: 950px;
+        max-width: 100%;
     }
 
     footer {
-        display: flex;
+        width: 950px;
+        max-width: 100%;
         flex-direction: row-reverse;
+        justify-content: space-between;
         flex-wrap: nowrap;
         margin-top: 20px;
         margin-bottom: 15px;
-        gap: 585px;
     }
 }
