@@ -1,43 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up — Oak Health Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/index.css') }}">
+    <title>Sign Up | FitnessQuest</title>
 </head>
+<body class="auth-page">
+    <main class="auth-card">
+        <div class="auth-brand">
+            <img id="site-logo" src="{{ url_for('static', filename='images/FitnessTrackerLogo.jpeg') }}" alt="FitnessQuest logo">
+            <h1>FitnessQuest</h1>
+        </div>
 
-<body>
-    <main>
-        <h1>Create Your Account</h1>
-        <p>Every new account starts with a level 1 acorn ready to grow into an oak.</p>
+        <h2>Start Your Quest</h2>
+        <p class="auth-subtitle">Create an account to hatch your acorn and grow it into an oak.</p>
 
         {% with messages = get_flashed_messages() %}
-        {% if messages %}
-        <ul>
-            {% for message in messages %}
-            <li>{{ message }}</li>
-            {% endfor %}
-        </ul>
-        {% endif %}
+            {% if messages %}
+                <ul class="auth-messages">
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
         {% endwith %}
 
-        <form action="{{ url_for('signup') }}" method="POST">
+        <form class="auth-form" action="{{ url_for('signup') }}" method="POST">
             <div>
                 <label for="username">Username</label>
-                <input id="username" name="username" type="text" required autocomplete="username">
+                <input type="text" id="username" name="username" required autocomplete="username">
             </div>
-
             <div>
                 <label for="password">Password</label>
-                <input id="password" name="password" type="password" required autocomplete="new-password">
+                <input type="password" id="password" name="password" required autocomplete="new-password">
             </div>
-
-            <button type="submit">Create Account</button>
+            <button type="submit" class="auth-submit-btn">Create Account</button>
         </form>
 
-        <p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+        <p class="auth-switch">
+            Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+        </p>
     </main>
 </body>
-
 </html>
