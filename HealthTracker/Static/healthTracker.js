@@ -68,13 +68,14 @@ function updateTrackerUI(character) {
         const sleepEl = document.getElementById("total-sleep");
         const imgEl = document.getElementById("char-image");
         const navImgEl = document.getElementById("nav-char-image");
+
         if (navImgEl && character.stage) {
             const fileName = STAGE_IMAGE_FILES[character.stage] || "Acorn.png";
             navImgEl.src = `/static/images/icon-images/${fileName}`;
             navImgEl.alt = `${character.stage} avatar`;
         }
 
-        if (imgEl && character.stage){
+        if (imgEl && character.stage) {
             const fileName = STAGE_IMAGE_FILES[character.stage] || "Acorn.png";
             imgEl.src = `/static/images/icon-images/${fileName}`;
             imgEl.alt = `${character.stage} character`;
@@ -89,10 +90,24 @@ function updateTrackerUI(character) {
     const stageEl = document.getElementById("char-stage");
     const levelEl = document.getElementById("char-level");
     const moodEl = document.getElementById("char-mood");
+    const pointsEl = document.getElementById("char-points");
+    const levelProgressEl = document.getElementById("char-level-progress");
+    const nextLevelEl = document.getElementById("char-next-level");
+    const pointsNeededEl = document.getElementById("char-points-needed");
+    const nextStageEl = document.getElementById("char-next-stage");
+    const nextStageLevelEl = document.getElementById("char-next-stage-level");
 
     if (stageEl) stageEl.textContent = character.stage;
     if (levelEl) levelEl.textContent = character.level;
     if (moodEl) moodEl.textContent = character.mood;
+    if (pointsEl) pointsEl.textContent = character.points ?? 0;
+    if (levelProgressEl) levelProgressEl.textContent = character.points_into_level ?? 0;
+    if (nextLevelEl && character.level != null) nextLevelEl.textContent = character.level + 1;
+    if (pointsNeededEl) pointsNeededEl.textContent = character.points_to_next_level ?? 50;
+    if (nextStageEl && character.next_stage) nextStageEl.textContent = character.next_stage;
+    if (nextStageLevelEl && character.next_stage_level != null) {
+        nextStageLevelEl.textContent = character.next_stage_level;
+    }
 }
 
 function renderRecentLogs(logs) {
@@ -102,7 +117,7 @@ function renderRecentLogs(logs) {
 
     if (!Array.isArray(logs) || logs.length === 0) {
         const emptyRow = document.createElement("tr");
-        emptyRow.className = "emptry-row";
+        emptyRow.className = "empty-row";
 
         const emptyCell = document.createElement("td");
         emptyCell.colSpan = 5;
@@ -151,7 +166,7 @@ if (form) {
             method: "POST",
             body: formData,
             headers: {
-                "X-Requested-With": "XMLHttpRequest"
+                "X-Requested-With": "XMLHttpRequest",
             },
         });
 

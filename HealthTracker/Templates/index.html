@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('Static', filename='styles/index.css') }}">
-    <script src="{{ url_for('Static', filename='healthTracker.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/index.css') }}">
+    <script src="{{ url_for('static', filename='healthTracker.js') }}" defer></script>
     <title>FitnessQuest | Health Tracker</title>
 </head>
 <body>
     <header>
         <div class="brand-header">
-            <img id="site-logo" src="{{ url_for('Static', filename='images/FitnessTrackerLogo.jpeg') }}" alt="FitnessQuest logo">
+            <img id="site-logo" src="{{ url_for('static', filename='images/FitnessTrackerLogo.jpeg') }}" alt="FitnessQuest logo">
             <h1>FitnessQuest</h1>
         </div>
 
         <div class="profile-menu">
             <button type="button" id="profile-menu-btn" aria-expanded="false" aria-haspopup="true">
-                <img id="nav-char-image" src="{{ url_for('Static', filename='images/' + char_image) }}" alt="{{ character.stage }} avatar">
+                <img id="nav-char-image" src="{{ url_for('static', filename='images/' + char_image) }}" alt="{{ character.stage }} avatar">
                 <span class="profile-username">{{ username }}</span>
                 <span class="profile-caret" aria-hidden="true">▾</span>
             </button>
@@ -30,6 +30,32 @@
     </header>
 
     <main>
+        <section id="progression-info">
+            <h2>Progression &amp; Points</h2>
+            <p>
+                Current Points: <strong id="char-points">{{ character.points }}</strong>
+                (<span id="char-level-progress">{{ character.points_into_level }}</span> / 50 toward Level <span id="char-next-level">{{ character.level + 1 }}</span>)
+            </p>
+            <p>
+                Points Needed for Next Level: <strong id="char-points-needed">{{ character.points_to_next_level }}</strong>
+            </p>
+            <p id="char-next-stage-line">
+                {% if character.next_stage %}
+                    Next Stage: <strong id="char-next-stage">{{ character.next_stage }}</strong> (at Level <span id="char-next-stage-level">{{ character.next_stage_level }}</span>)
+                {% else %}
+                    Max Stage Reached: <strong id="char-next-stage">{{ character.stage }}</strong>
+                {% endif %}
+            </p>
+
+            <h3>How You Earn &amp; Lose Points</h3>
+            <ul>
+                <li><strong>Food:</strong> +1 point per 500 calories (-1 point if over your food goal)</li>
+                <li><strong>Water:</strong> +2 points per 32 ounces (-1 point if under your water goal)</li>
+                <li><strong>Exercise:</strong> +4 points per 60 minutes (-1 point if under your exercise goal)</li>
+                <li><strong>Sleep:</strong> +5 points per 4 hours (-1 point if under your sleep goal)</li>
+                <li><strong>Leveling &amp; Evolution:</strong> Every 50 points = +1 level; every 4 levels advances your character stage (floor is 0 points)[cite: 5].</li>
+            </ul>
+        </section>
         <section id="character-card">
             <h2>Your Character</h2>
             <img id="char-image" src="{{ url_for('static', filename='images/' + char_image) }}" alt="{{ character.stage}} character">

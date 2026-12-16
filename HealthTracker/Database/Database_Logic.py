@@ -258,14 +258,39 @@ def get_character_status(username):
     conn.close()
 
     totals = get_daily_summary(username)
-    if not row:
-        return {"stage": "Acorn", "level": 1, "mood": "ready", "totals": totals}
+    goals = get_user_goals(username)
+    progression = calculate_points_and_level(totals, goals=goals)
+
+    points = progression["points"]
+    level = progression["level"] if row else 1
+    stage = row["stage"] if row else "Acorn"
+    mood = row["mood"] if row else "ready"
+
+    points_per_level = 50
+    points_into_level = points % points_per_level
+    points_to_next_level = (
+        points_per_level if points_into_level == 0 and points > 0
+        else points_per_level - points_into_level
+    )
+
+    stage_num = min(max(1, progression["stage_index"] + 1), len(STAGE_PROGRESSION))
+    if stage_num < len(STAGE_PROGRESSION):
+        next_stage = STAGE_PROGRESSION[stage_num + 1]
+        next_stage_level = (stage_num * 4) + 1
+    else:
+        next_stage = None
+        next_stage_level = None
 
     return {
-        "stage": row["stage"],
-        "level": row["level"],
-        "mood": row["mood"],
+        "stage": stage,
+        "level": level,
+        "mood": mood,
         "totals": totals,
+        "points": points,
+        "points_into_level": points_into_level,
+        "points_to_next_level": points_to_next_level,
+        "next_stage": next_stage,
+        "next_stage_level": next_stage_level,
     }
 
 def get_recent_logs(username, limit=15):
